@@ -3668,7 +3668,7 @@ const allQuestions = {
     },
   ],
 
-  //Entertainment and Pop Culture
+  // Entertainment and Pop Culture
   entertainmentPopCulture: [
     // Easy (5)
     {
@@ -3888,6 +3888,7 @@ const allQuestions = {
     },
   ],
 
+  // AWS
   aws: [
     {
       question: "What does AWS stand for?",
@@ -4722,4 +4723,313 @@ const allQuestions = {
       difficulty: "hard",
     },
   ],
+
+  // PYTHON
+  python: [
+    // Easy (5 questions)
+    {
+      question: "Which symbol is used to start a comment in Python?",
+      answers: [
+        { text: "//", correct: false },
+        { text: "#", correct: true },
+        { text: "/*", correct: false },
+        { text: "--", correct: false },
+      ],
+      difficulty: "easy",
+    },
+    {
+      question: "How do you define a function in Python?",
+      answers: [
+        { text: "function myFunc():", correct: false },
+        { text: "def myFunc():", correct: true },
+        { text: "func myFunc():", correct: false },
+        { text: "define myFunc():", correct: false },
+      ],
+      difficulty: "easy",
+    },
+    {
+      question: "Which loop structure repeats while a condition is true?",
+      answers: [
+        { text: "for loop", correct: false },
+        { text: "while loop", correct: true },
+        { text: "repeat loop", correct: false },
+        { text: "do-while loop", correct: false },
+      ],
+      difficulty: "easy",
+    },
+    {
+      question: "What is the output of: print(3 + 4 * 2)",
+      answers: [
+        { text: "14", correct: false },
+        { text: "11", correct: true },
+        { text: "10", correct: false },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "easy",
+    },
+    {
+      question: "Which operator checks if two values are equal in Python?",
+      answers: [
+        { text: "=", correct: false },
+        { text: "==", correct: true },
+        { text: "===", correct: false },
+        { text: "!=", correct: false },
+      ],
+      difficulty: "easy",
+    },
+
+    // Medium (10 questions)
+    {
+      question: "What will be the output of: x = 5; print(x > 3 and x < 10)",
+      answers: [
+        { text: "True", correct: true },
+        { text: "False", correct: false },
+        { text: "Error", correct: false },
+        { text: "None", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What does this function return? def multiply(a, b=2): return a * b",
+      answers: [
+        { text: "multiply(3) returns 6", correct: true },
+        { text: "multiply(3) returns 9", correct: false },
+        { text: "multiply(3) causes an error", correct: false },
+        { text: "multiply(3) returns 2", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What is the result of: [x*2 for x in range(3)]",
+      answers: [
+        { text: "[0, 2, 4]", correct: true },
+        { text: "[2, 4, 6]", correct: false },
+        { text: "[0, 1, 2]", correct: false },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "Which algorithm is typically used to find the maximum number in a list?",
+      answers: [
+        { text: "Binary search", correct: false },
+        { text: "Linear search", correct: true },
+        { text: "Bubble sort", correct: false },
+        { text: "Quick sort", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What does TDD stand for in software development?",
+      answers: [
+        { text: "Test Driven Development", correct: true },
+        { text: "Test Design Document", correct: false },
+        { text: "Technical Design Document", correct: false },
+        { text: "Test Data Development", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What is printed? for i in range(3): print(i, end=' ')",
+      answers: [
+        { text: "0 1 2", correct: true },
+        { text: "1 2 3", correct: false },
+        { text: "0 1 2 3", correct: false },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What does this code do? if num % 2 == 0: print('Even')",
+      answers: [
+        { text: "Checks if num is divisible by 2", correct: true },
+        { text: "Checks if num is prime", correct: false },
+        { text: "Checks if num is negative", correct: false },
+        { text: "Checks if num is zero", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "Which is the correct way to write a test in TDD before implementing the function?",
+      answers: [
+        { text: "Write the test first, then the function", correct: true },
+        { text: "Write the function first, then the test", correct: false },
+        { text: "Write both simultaneously", correct: false },
+        { text: "Write documentation first", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What does this return? def greet(): pass",
+      answers: [
+        { text: "None", correct: true },
+        { text: "Error", correct: false },
+        { text: "Empty string", correct: false },
+        { text: "0", correct: false },
+      ],
+      difficulty: "medium",
+    },
+    {
+      question: "What is the time complexity of finding an item in an unsorted list?",
+      answers: [
+        { text: "O(n)", correct: true },
+        { text: "O(1)", correct: false },
+        { text: "O(log n)", correct: false },
+        { text: "O(n²)", correct: false },
+      ],
+      difficulty: "medium",
+    },
+
+    // Hard (15 questions)
+    {
+      question: "What will this code output? def func(x, lst=[]): lst.append(x); return lst; print(func(1)); print(func(2))",
+      answers: [
+        { text: "[1] then [1, 2]", correct: true },
+        { text: "[1] then [2]", correct: false },
+        { text: "Error", correct: false },
+        { text: "[1] then [1]", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What's wrong with this algorithm for finding primes? for i in range(2, n): if n % i == 0: return False",
+      answers: [
+        { text: "It checks numbers up to n instead of sqrt(n)", correct: true },
+        { text: "It should start from 1", correct: false },
+        { text: "It returns False for primes", correct: false },
+        { text: "Nothing, it's correct", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What does TDD's 'Red-Green-Refactor' cycle mean?",
+      answers: [
+        { text: "Write failing test, make it pass, improve code", correct: true },
+        { text: "Stop when test is red", correct: false },
+        { text: "Only refactor green tests", correct: false },
+        { text: "Write all tests first", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What's the output? def outer(): x = 1; def inner(): nonlocal x; x = 2; inner(); return x; print(outer())",
+      answers: [
+        { text: "2", correct: true },
+        { text: "1", correct: false },
+        { text: "Error", correct: false },
+        { text: "None", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "Which algorithm uses divide and conquer strategy?",
+      answers: [
+        { text: "Binary search", correct: true },
+        { text: "Linear search", correct: false },
+        { text: "Bubble sort", correct: false },
+        { text: "Selection sort", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What does this FizzBuzz solution miss? for i in range(1,101): if i%3==0:print('Fizz') elif i%5==0:print('Buzz') else:print(i)",
+      answers: [
+        { text: "Case for multiples of both 3 and 5", correct: true },
+        { text: "Nothing, it's complete", correct: false },
+        { text: "Upper bound should be 100 inclusive", correct: false },
+        { text: "Should use while loop", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What's the problem? while True: response = input('Enter q to quit: '); if response == 'q': continue",
+      answers: [
+        { text: "Infinite loop, should use break not continue", correct: true },
+        { text: "Nothing wrong", correct: false },
+        { text: "Should use for loop", correct: false },
+        { text: "Missing else clause", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What is memoization in algorithm optimization?",
+      answers: [
+        { text: "Storing results to avoid recalculation", correct: true },
+        { text: "Using less memory", correct: false },
+        { text: "Writing to disk", correct: false },
+        { text: "Parallel processing", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What does this function do? def mystery(n): return n and mystery(n-1) + n",
+      answers: [
+        { text: "Calculates sum of 1 to n", correct: true },
+        { text: "Calculates factorial", correct: false },
+        { text: "Infinite recursion", correct: false },
+        { text: "Calculates Fibonacci", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "In TDD, what should unit tests NOT depend on?",
+      answers: [
+        { text: "External systems or other tests", correct: true },
+        { text: "Function parameters", correct: false },
+        { text: "Return values", correct: false },
+        { text: "Test assertions", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What's the issue? def process(data=[]): return sum(data)/len(data) if data else 0",
+      answers: [
+        { text: "Division by zero potential if empty list", correct: true },
+        { text: "Should use mean() function", correct: false },
+        { text: "Default parameter mutable", correct: false },
+        { text: "Nothing wrong", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "Which sorting algorithm has O(n log n) average time?",
+      answers: [
+        { text: "Merge sort", correct: true },
+        { text: "Bubble sort", correct: false },
+        { text: "Insertion sort", correct: false },
+        { text: "Selection sort", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What is test isolation in TDD?",
+      answers: [
+        { text: "Tests don't affect each other", correct: true },
+        { text: "Testing one function only", correct: false },
+        { text: "Isolating bugs", correct: false },
+        { text: "Running tests separately", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What's wrong? def binary_search(arr, target): low, high = 0, len(arr)-1; while low <= high: mid = (low+high)//2; if arr[mid] == target: return True; elif arr[mid] < target: low = mid; else: high = mid",
+      answers: [
+        { text: "Should be low = mid + 1 and high = mid - 1", correct: true },
+        { text: "Should use for loop", correct: false },
+        { text: "Missing return False", correct: false },
+        { text: "Nothing wrong", correct: false },
+      ],
+      difficulty: "hard",
+    },
+    {
+      question: "What does this algorithm do? def algo(s): return s == s[::-1]",
+      answers: [
+        { text: "Checks if string is palindrome", correct: true },
+        { text: "Reverses a string", correct: false },
+        { text: "Compares strings", correct: false },
+        { text: "Checks anagrams", correct: false },
+      ],
+      difficulty: "hard",
+    },
+  ]
 };
