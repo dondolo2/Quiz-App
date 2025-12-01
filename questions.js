@@ -4726,373 +4726,725 @@ const allQuestions = {
 
   // PYTHON
   python: [
-    // Easy (5 questions)
+    // ---------------- EASY (5) ----------------
     {
-      question: "Which symbol is used to start a comment in Python?",
+      question: "What is the correct file extension for Python files?",
       answers: [
-        { text: "//", correct: false },
-        { text: "#", correct: true },
-        { text: "/*", correct: false },
-        { text: "--", correct: false },
+        { text: ".py", correct: true },
+        { text: ".python", correct: false },
+        { text: ".pt", correct: false },
+        { text: ".p", correct: false },
       ],
       difficulty: "easy",
-      explanation: "In Python, the hash symbol (#) is used for single-line comments. Unlike languages like JavaScript (//) or SQL (--), Python only uses # for commenting. Multi-line comments are typically created using triple quotes (''' or \"\"\") as docstrings."
+      explanation:
+        ".py is the standard file extension for Python source code files.",
     },
     {
-      question: "How do you define a function in Python?",
+      question: "Which keyword is used to create a variable in Python?",
       answers: [
-        { text: "function myFunc():", correct: false },
-        { text: "def myFunc():", correct: true },
-        { text: "func myFunc():", correct: false },
-        { text: "define myFunc():", correct: false },
+        { text: "var", correct: false },
+        { text: "let", correct: false },
+        { text: "create", correct: false },
+        { text: "No keyword needed", correct: true },
       ],
       difficulty: "easy",
-      explanation: "Python uses the 'def' keyword to define functions, followed by the function name and parentheses. This syntax is: def function_name(parameters):. Functions in Python are first-class objects and can be assigned to variables, passed as arguments, and returned from other functions."
+      explanation:
+        "Python creates variables automatically when a value is assigned. No keyword like var or let is required.",
     },
     {
-      question: "Which loop structure repeats while a condition is true?",
+      question: "Which function is used to output text in Python?",
       answers: [
-        { text: "for loop", correct: false },
-        { text: "while loop", correct: true },
-        { text: "repeat loop", correct: false },
-        { text: "do-while loop", correct: false },
+        { text: "echo()", correct: false },
+        { text: "printf()", correct: false },
+        { text: "print()", correct: true },
+        { text: "display()", correct: false },
       ],
       difficulty: "easy",
-      explanation: "The while loop continues executing its block of code as long as the condition evaluates to True. Python doesn't have a built-in do-while loop like some other languages. The basic syntax is: while condition: # code block. Be careful to avoid infinite loops by ensuring the condition eventually becomes False."
+      explanation: "Python uses print() to display output to the console.",
     },
     {
-      question: "What is the output of: print(3 + 4 * 2)",
+      question: "What is the correct way to write a string in Python?",
       answers: [
-        { text: "14", correct: false },
-        { text: "11", correct: true },
-        { text: "10", correct: false },
-        { text: "Error", correct: false },
+        { text: "'Hello'", correct: true },
+        { text: "{Hello}", correct: false },
+        { text: "[Hello]", correct: false },
+        { text: "(Hello)", correct: false },
       ],
       difficulty: "easy",
-      explanation: "The answer is 11 because Python follows the standard order of operations (PEMDAS/BODMAS). Multiplication (4 * 2 = 8) happens before addition (3 + 8 = 11). If you wanted 14, you would need parentheses: (3 + 4) * 2. This demonstrates operator precedence in Python."
+      explanation:
+        "Strings in Python must be enclosed in single or double quotes.",
     },
     {
-      question: "Which operator checks if two values are equal in Python?",
+      question: "Which of the following is a valid Boolean in Python?",
+      answers: [
+        { text: "TRUE", correct: false },
+        { text: "True", correct: true },
+        { text: "true", correct: false },
+        { text: "Yes", correct: false },
+      ],
+      difficulty: "easy",
+      explanation: "Python booleans are capitalized: True and False.",
+    },
+
+    // ---------------- MEDIUM (10) ----------------
+    {
+      question: "Which operator is used for equality comparison in Python?",
       answers: [
         { text: "=", correct: false },
         { text: "==", correct: true },
         { text: "===", correct: false },
-        { text: "!=", correct: false },
+        { text: ":=", correct: false },
       ],
-      difficulty: "easy",
-      explanation: "The == operator is used for equality comparison in Python. The single = is for assignment. Python doesn't have === like JavaScript; it uses == for value equality and 'is' for object identity. != is the 'not equal' operator. Remember: == compares values, 'is' compares object identities."
+      difficulty: "medium",
+      explanation: "== checks if two values are equal. = is assignment.",
     },
-
-    // Medium (10 questions)
     {
-      question: "What will be the output of: x = 5; print(x > 3 and x < 10)",
+      question: "What will this code output?  print(3 * 'hi')",
       answers: [
-        { text: "True", correct: true },
-        { text: "False", correct: false },
+        { text: "hi hi hi", correct: false },
+        { text: "hi3", correct: false },
+        { text: "hihihi", correct: true },
         { text: "Error", correct: false },
+      ],
+      difficulty: "medium",
+      explanation: "Strings can be multiplied in Python, repeating the string.",
+    },
+    {
+      question: "What is the correct way to write an if statement?",
+      answers: [
+        { text: "if (x > 5) {}", correct: false },
+        { text: "if x > 5:", correct: true },
+        { text: "if x > 5 then:", correct: false },
+        { text: "if x > 5 =>", correct: false },
+      ],
+      difficulty: "medium",
+      explanation:
+        "Python uses a colon and relies on indentation instead of braces.",
+    },
+    {
+      question: "Which loop runs a fixed number of times?",
+      answers: [
+        { text: "foreach loop", correct: false },
+        { text: "while loop", correct: false },
+        { text: "for loop", correct: true },
+        { text: "loop()", correct: false },
+      ],
+      difficulty: "medium",
+      explanation:
+        "Python for loops iterate over a sequence or range of numbers.",
+    },
+    {
+      question: "What does the range(5) function generate?",
+      answers: [
+        { text: "1 to 5", correct: false },
+        { text: "0 to 5", correct: false },
+        { text: "0 to 4", correct: true },
+        { text: "5 numbers starting from 1", correct: false },
+      ],
+      difficulty: "medium",
+      explanation: "range(5) produces 0,1,2,3,4 (5 numbers).",
+    },
+    {
+      question: "How do you return a value from a function?",
+      answers: [
+        { text: "give x", correct: false },
+        { text: "send x", correct: false },
+        { text: "return x", correct: true },
+        { text: "output x", correct: false },
+      ],
+      difficulty: "medium",
+      explanation: "The return keyword sends a value back from a function.",
+    },
+    {
+      question: "What is the output of: len('python')?",
+      answers: [
+        { text: "5", correct: false },
+        { text: "6", correct: true },
+        { text: "7", correct: false },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "medium",
+      explanation: "'python' contains 6 characters.",
+    },
+    {
+      question: "Which keyword is used in TDD to write a failing test first?",
+      answers: [
+        { text: "test", correct: false },
+        { text: "assert", correct: true },
+        { text: "check", correct: false },
+        { text: "verify", correct: false },
+      ],
+      difficulty: "medium",
+      explanation:
+        "TDD uses assertions to validate expected behavior before implementation.",
+    },
+    {
+      question: "What will this code output? print(bool(0))",
+      answers: [
+        { text: "True", correct: false },
+        { text: "False", correct: true },
+        { text: "0", correct: false },
         { text: "None", correct: false },
       ],
       difficulty: "medium",
-      explanation: "The expression evaluates to True because both conditions are satisfied: x > 3 (5 > 3 is True) AND x < 10 (5 < 10 is True). In Python, logical operators 'and', 'or', and 'not' are used to combine boolean expressions. This is an example of compound boolean logic."
+      explanation: "0 evaluates to False in Python.",
     },
     {
-      question: "What does this function return? def multiply(a, b=2): return a * b",
+      question: "Which keyword exits a loop early?",
       answers: [
-        { text: "multiply(3) returns 6", correct: true },
-        { text: "multiply(3) returns 9", correct: false },
-        { text: "multiply(3) causes an error", correct: false },
-        { text: "multiply(3) returns 2", correct: false },
+        { text: "stop", correct: false },
+        { text: "break", correct: true },
+        { text: "quit", correct: false },
+        { text: "return", correct: false },
       ],
       difficulty: "medium",
-      explanation: "The function uses a default parameter value (b=2). When called with only one argument (multiply(3)), Python uses the default value for b, so it calculates 3 * 2 = 6. Default parameters must come after non-default parameters in the function definition."
+      explanation: "break immediately stops the loop execution.",
     },
+
+    // ---------------- HARD (15) ----------------
     {
-      question: "What is the result of: [x*2 for x in range(3)]",
+      question: "What is the output of: sum([i for i in range(5)])?",
       answers: [
-        { text: "[0, 2, 4]", correct: true },
-        { text: "[2, 4, 6]", correct: false },
-        { text: "[0, 1, 2]", correct: false },
+        { text: "10", correct: true },
+        { text: "15", correct: false },
+        { text: "5", correct: false },
         { text: "Error", correct: false },
       ],
-      difficulty: "medium",
-      explanation: "This is a list comprehension. range(3) generates [0, 1, 2]. For each x in this range, it calculates x*2, resulting in [0, 2, 4]. List comprehensions provide a concise way to create lists and are often more readable than traditional loops for simple transformations."
+      difficulty: "hard",
+      explanation: "0+1+2+3+4 = 10.",
     },
     {
-      question: "Which algorithm is typically used to find the maximum number in a list?",
+      question: "Which of the following correctly checks for a prime number?",
       answers: [
-        { text: "Binary search", correct: false },
-        { text: "Linear search", correct: true },
+        { text: "Loop until n and check divisibility", correct: false },
+        { text: "Check divisibility up to sqrt(n)", correct: true },
+        { text: "Only check even numbers", correct: false },
+        { text: "Use n % 3 only", correct: false },
+      ],
+      difficulty: "hard",
+      explanation:
+        "Optimized prime checks only test up to the square root of n.",
+    },
+    {
+      question:
+        "What does this function return?  def f(x): return x if x==1 else x*f(x-1)",
+      answers: [
+        { text: "Sum of numbers", correct: false },
+        { text: "Fibonacci value", correct: false },
+        { text: "Factorial of x", correct: true },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "This is a recursive factorial implementation.",
+    },
+    {
+      question: "Which data structure is best for FIFO behavior?",
+      answers: [
+        { text: "Stack", correct: false },
+        { text: "Queue", correct: true },
+        { text: "Tree", correct: false },
+        { text: "Set", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "Queues follow First-In-First-Out ordering.",
+    },
+    {
+      question:
+        "What is the output?  print([x for x in range(10) if x % 2 == 0])",
+      answers: [
+        { text: "[0, 2, 4, 6, 8]", correct: true },
+        { text: "[2, 4, 6, 8]", correct: false },
+        { text: "Even numbers only", correct: false },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "List comprehension filters out even numbers from 0–9.",
+    },
+    {
+      question: "What will this output?  print({1,2,2,3})",
+      answers: [
+        { text: "{1, 2, 3}", correct: true },
+        { text: "[1,2,2,3]", correct: false },
+        { text: "Error", correct: false },
+        { text: "{1,1,2,3}", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "Sets automatically remove duplicates.",
+    },
+    {
+      question: "Which of these is true about Python functions?",
+      answers: [
+        { text: "They cannot return multiple values", correct: false },
+        { text: "They can return multiple values as a tuple", correct: true },
+        { text: "They must always return something", correct: false },
+        { text: "They cannot be nested", correct: false },
+      ],
+      difficulty: "hard",
+      explanation:
+        "Python returns multiple values by packing them into a tuple.",
+    },
+    {
+      question: "Which statement is true about Python’s TDD?",
+      answers: [
+        { text: "You write code first, then tests", correct: false },
+        { text: "You write a failing test, then implement", correct: true },
+        { text: "You test manually without asserts", correct: false },
+        { text: "TDD is not possible in Python", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "TDD cycle: Red → Green → Refactor.",
+    },
+    {
+      question: "What is the output? print(''.join(['a','b','c']))",
+      answers: [
+        { text: "['a', 'b', 'c']", correct: false },
+        { text: "abc", correct: true },
+        { text: "a b c", correct: false },
+        { text: "Error", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "join concatenates a list of strings.",
+    },
+    {
+      question: "Which is the most pythonic way to check even numbers?",
+      answers: [
+        { text: "x % 2 == 0", correct: true },
+        { text: "x / 2 == int(x/2)", correct: false },
+        { text: "x // 2 == 2", correct: false },
+        { text: "even(x)", correct: false },
+      ],
+      difficulty: "hard",
+      explanation: "Modulo operator is the standard even-check method.",
+    },
+    {
+      question: "Which sorting algorithm is built-in for Python’s sort()?",
+      answers: [
         { text: "Bubble sort", correct: false },
+        { text: "Merge sort", correct: false },
+        { text: "Timsort", correct: true },
         { text: "Quick sort", correct: false },
       ],
-      difficulty: "medium",
-      explanation: "To find the maximum in an unsorted list, you need to examine each element at least once, making linear search (O(n) time complexity) the optimal approach. Binary search only works on sorted data. Sorting algorithms would be inefficient (O(n log n)) just to find the maximum."
+      difficulty: "hard",
+      explanation: "Python uses Timsort (a hybrid of merge + insertion sort).",
     },
     {
-      question: "What does TDD stand for in software development?",
+      question: "What is the output of: print((lambda x: x+2)(3))",
       answers: [
-        { text: "Test Driven Development", correct: true },
-        { text: "Test Design Document", correct: false },
-        { text: "Technical Design Document", correct: false },
-        { text: "Test Data Development", correct: false },
-      ],
-      difficulty: "medium",
-      explanation: "TDD stands for Test Driven Development, a software development methodology where tests are written before the actual code. The TDD cycle is: Red (write a failing test), Green (write minimal code to pass the test), Refactor (improve code while keeping tests passing). This ensures better test coverage and design."
-    },
-    {
-      question: "What is printed? for i in range(3): print(i, end=' ')",
-      answers: [
-        { text: "0 1 2", correct: true },
-        { text: "1 2 3", correct: false },
-        { text: "0 1 2 3", correct: false },
+        { text: "3", correct: false },
+        { text: "5", correct: true },
+        { text: "6", correct: false },
         { text: "Error", correct: false },
       ],
-      difficulty: "medium",
-      explanation: "range(3) generates numbers 0, 1, 2 (exclusive of 3). The 'end=' ' parameter in print() changes the default newline to a space, so the output appears as '0 1 2 '. Remember: Python uses 0-based indexing and range(stop) generates numbers from 0 to stop-1."
+      difficulty: "hard",
+      explanation: "Anonymous lambda function adds 2 to the input.",
     },
     {
-      question: "What does this code do? if num % 2 == 0: print('Even')",
+      question: "Which of the following is true about recursion?",
       answers: [
-        { text: "Checks if num is divisible by 2", correct: true },
-        { text: "Checks if num is prime", correct: false },
-        { text: "Checks if num is negative", correct: false },
-        { text: "Checks if num is zero", correct: false },
+        { text: "Base case is not required", correct: false },
+        {
+          text: "Every recursive function must have a base case",
+          correct: true,
+        },
+        { text: "Recursion is faster than loops", correct: false },
+        { text: "Python does not support recursion", correct: false },
       ],
-      difficulty: "medium",
-      explanation: "The modulo operator (%) returns the remainder of division. If num % 2 equals 0, it means num is divisible by 2 with no remainder, making it an even number. This is a common pattern for checking even/odd numbers in programming. Zero is also even since 0 % 2 == 0."
+      difficulty: "hard",
+      explanation: "A base case prevents infinite recursion.",
     },
     {
-      question: "Which is the correct way to write a test in TDD before implementing the function?",
+      question: "What is a good use-case for a dictionary?",
       answers: [
-        { text: "Write the test first, then the function", correct: true },
-        { text: "Write the function first, then the test", correct: false },
-        { text: "Write both simultaneously", correct: false },
-        { text: "Write documentation first", correct: false },
+        { text: "Ordered list of items", correct: false },
+        { text: "Key-value lookup", correct: true },
+        { text: "Storing duplicates only", correct: false },
+        { text: "Mathematical sequences", correct: false },
       ],
-      difficulty: "medium",
-      explanation: "In true TDD, you write the test first (which will fail - the 'Red' stage), then write the minimal code to make it pass ('Green' stage), then refactor. This ensures your tests actually test something and helps design better APIs by thinking about usage before implementation."
+      difficulty: "hard",
+      explanation: "Dictionaries provide fast O(1) access to key-value pairs.",
     },
     {
-      question: "What does this return? def greet(): pass",
+      question:
+        "Which algorithm prints numbers from 1–100 but skips multiples of 3?",
       answers: [
-        { text: "None", correct: true },
-        { text: "Error", correct: false },
-        { text: "Empty string", correct: false },
-        { text: "0", correct: false },
+        { text: "Use if i % 3 != 0 inside loop", correct: true },
+        { text: "Use break when i % 3 == 0", correct: false },
+        { text: "Use continue when i % 3 != 0", correct: false },
+        { text: "Skip using pass", correct: false },
       ],
-      difficulty: "medium",
-      explanation: "In Python, functions that don't explicitly return a value implicitly return None. The 'pass' statement is a null operation - it does nothing but serves as a placeholder. This is useful for stub functions, empty classes, or places where syntax requires a statement but you don't want any action."
+      difficulty: "hard",
+      explanation: "Filtering logic requires checking modulo inside a loop.",
     },
-    {
-      question: "What is the time complexity of finding an item in an unsorted list?",
-      answers: [
-        { text: "O(n)", correct: true },
-        { text: "O(1)", correct: false },
-        { text: "O(log n)", correct: false },
-        { text: "O(n²)", correct: false },
-      ],
-      difficulty: "medium",
-      explanation: "In the worst case, you might need to check every element in the list to find the item or determine it's not there. This gives O(n) linear time complexity. If the list were sorted, you could use binary search for O(log n), but for unsorted data, linear search is the best you can do."
-    },
+  ],
 
-    // Hard (15 questions)
-    {
-      question: "What will this code output? def func(x, lst=[]): lst.append(x); return lst; print(func(1)); print(func(2))",
-      answers: [
-        { text: "[1] then [1, 2]", correct: true },
-        { text: "[1] then [2]", correct: false },
-        { text: "Error", correct: false },
-        { text: "[1] then [1]", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "This demonstrates a common Python pitfall: default arguments are evaluated only once when the function is defined, not each time it's called. The same list object is reused for all calls. To avoid this, use: def func(x, lst=None): lst = lst or []."
-    },
-    {
-      question: "What's wrong with this algorithm for finding primes? for i in range(2, n): if n % i == 0: return False",
-      answers: [
-        { text: "It checks numbers up to n instead of sqrt(n)", correct: true },
-        { text: "It should start from 1", correct: false },
-        { text: "It returns False for primes", correct: false },
-        { text: "Nothing, it's correct", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "The algorithm is inefficient because if n has a divisor greater than sqrt(n), it must have a corresponding divisor less than sqrt(n). Checking up to sqrt(n) is sufficient and much faster (O(√n) vs O(n)). Also, it doesn't handle n <= 1 correctly (which are not prime)."
-    },
-    {
-      question: "What does TDD's 'Red-Green-Refactor' cycle mean?",
-      answers: [
-        { text: "Write failing test, make it pass, improve code", correct: true },
-        { text: "Stop when test is red", correct: false },
-        { text: "Only refactor green tests", correct: false },
-        { text: "Write all tests first", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "The Red-Green-Refactor cycle is core to TDD: 1) RED: Write a test that fails (describes desired behavior), 2) GREEN: Write minimal code to make test pass, 3) REFACTOR: Improve code quality while keeping tests green. This ensures continuous validation and prevents over-engineering."
-    },
-    {
-      question: "What's the output? def outer(): x = 1; def inner(): nonlocal x; x = 2; inner(); return x; print(outer())",
-      answers: [
-        { text: "2", correct: true },
-        { text: "1", correct: false },
-        { text: "Error", correct: false },
-        { text: "None", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "The 'nonlocal' keyword allows inner() to modify the x variable from outer()'s scope. Without 'nonlocal', x = 2 would create a new local variable. This demonstrates Python's variable scoping rules: LEGB (Local, Enclosing, Global, Built-in) lookup order."
-    },
-    {
-      question: "Which algorithm uses divide and conquer strategy?",
-      answers: [
-        { text: "Binary search", correct: true },
-        { text: "Linear search", correct: false },
-        { text: "Bubble sort", correct: false },
-        { text: "Selection sort", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Binary search is a classic divide-and-conquer algorithm: it repeatedly divides the search interval in half. If the target is less than the middle element, search the left half; if greater, search the right half. This gives O(log n) time complexity vs O(n) for linear search."
-    },
-    {
-      question: "What does this FizzBuzz solution miss? for i in range(1,101): if i%3==0:print('Fizz') elif i%5==0:print('Buzz') else:print(i)",
-      answers: [
-        { text: "Case for multiples of both 3 and 5", correct: true },
-        { text: "Nothing, it's complete", correct: false },
-        { text: "Upper bound should be 100 inclusive", correct: false },
-        { text: "Should use while loop", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "The classic FizzBuzz requires 'FizzBuzz' for numbers divisible by both 3 and 5. This code prints only 'Fizz' for 15, 30, etc. The correct order should check divisibility by 15 first (or i%3==0 and i%5==0), then by 3, then by 5, then the number."
-    },
-    {
-      question: "What's the problem? while True: response = input('Enter q to quit: '); if response == 'q': continue",
-      answers: [
-        { text: "Infinite loop, should use break not continue", correct: true },
-        { text: "Nothing wrong", correct: false },
-        { text: "Should use for loop", correct: false },
-        { text: "Missing else clause", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "'continue' skips the rest of the current loop iteration and continues with the next iteration. This creates an infinite loop since 'q' doesn't exit. Should use 'break' to exit the loop entirely. 'break' terminates the loop, 'continue' skips to next iteration."
-    },
-    {
-      question: "What is memoization in algorithm optimization?",
-      answers: [
-        { text: "Storing results to avoid recalculation", correct: true },
-        { text: "Using less memory", correct: false },
-        { text: "Writing to disk", correct: false },
-        { text: "Parallel processing", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Memoization is an optimization technique where you store results of expensive function calls and return cached results for identical inputs. It's especially useful for recursive algorithms with overlapping subproblems (like Fibonacci). Python's @lru_cache decorator implements memoization automatically."
-    },
-    {
-      question: "What does this function do? def mystery(n): return n and mystery(n-1) + n",
-      answers: [
-        { text: "Calculates sum of 1 to n", correct: true },
-        { text: "Calculates factorial", correct: false },
-        { text: "Infinite recursion", correct: false },
-        { text: "Calculates Fibonacci", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "This recursive function calculates the sum of numbers from 1 to n. When n reaches 0, 'n and mystery(n-1)' evaluates to 0 (False and ... returns 0 due to short-circuiting), stopping recursion. However, it's poorly written - better to have explicit base case: if n <= 0: return 0."
-    },
-    {
-      question: "In TDD, what should unit tests NOT depend on?",
-      answers: [
-        { text: "External systems or other tests", correct: true },
-        { text: "Function parameters", correct: false },
-        { text: "Return values", correct: false },
-        { text: "Test assertions", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Unit tests should be isolated and independent. They shouldn't depend on external systems (databases, APIs), other tests' execution order, or shared mutable state. Each test should set up its own data and clean up afterward. This makes tests reliable, fast, and maintainable."
-    },
-    {
-      question: "What's the issue? def process(data=[]): return sum(data)/len(data) if data else 0",
-      answers: [
-        { text: "Division by zero potential if empty list", correct: true },
-        { text: "Should use mean() function", correct: false },
-        { text: "Default parameter mutable", correct: false },
-        { text: "Nothing wrong", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "The conditional expression handles empty lists (returns 0), but there's still division by zero risk if data contains only zeros (len(data) > 0 but sum(data) = 0). Also, the mutable default parameter (data=[]) is problematic as it's shared between calls. Should use data=None default."
-    },
-    {
-      question: "Which sorting algorithm has O(n log n) average time?",
-      answers: [
-        { text: "Merge sort", correct: true },
-        { text: "Bubble sort", correct: false },
-        { text: "Insertion sort", correct: false },
-        { text: "Selection sort", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Merge sort has O(n log n) average and worst-case time complexity. It's a stable, divide-and-conquer algorithm. Bubble, insertion, and selection sorts are O(n²) in average case. Quick sort also has O(n log n) average but O(n²) worst-case. Python's built-in sorted() uses Timsort (hybrid of merge and insertion sort)."
-    },
-    {
-      question: "What is test isolation in TDD?",
-      answers: [
-        { text: "Tests don't affect each other", correct: true },
-        { text: "Testing one function only", correct: false },
-        { text: "Isolating bugs", correct: false },
-        { text: "Running tests separately", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Test isolation means each test runs independently without side effects from other tests. Tests should be able to run in any order and produce same results. This requires proper setup/teardown, avoiding shared state, and ensuring tests clean up after themselves. Isolated tests are more reliable and easier to debug."
-    },
-    {
-      question: "What's wrong? def binary_search(arr, target): low, high = 0, len(arr)-1; while low <= high: mid = (low+high)//2; if arr[mid] == target: return True; elif arr[mid] < target: low = mid; else: high = mid",
-      answers: [
-        { text: "Should be low = mid + 1 and high = mid - 1", correct: true },
-        { text: "Should use for loop", correct: false },
-        { text: "Missing return False", correct: false },
-        { text: "Nothing wrong", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Binary search must adjust bounds by +1/-1 to avoid infinite loops. If low = mid (not mid+1) when target > arr[mid], and arr[mid] < target, the same mid could be recalculated infinitely. Correct bounds: low = mid + 1, high = mid - 1. Also missing final return False if target not found."
-    },
-    {
-      question: "What does this algorithm do? def algo(s): return s == s[::-1]",
-      answers: [
-        { text: "Checks if string is palindrome", correct: true },
-        { text: "Reverses a string", correct: false },
-        { text: "Compares strings", correct: false },
-        { text: "Checks anagrams", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "s[::-1] creates a reversed copy of the string (slice with step -1). The algorithm checks if the string equals its reverse, which is the definition of a palindrome. This is a Pythonic one-liner for palindrome checking. Time complexity is O(n) where n is string length."
-    },
-    {
-      question: "What is the main advantage of using list comprehension over a for loop for simple transformations?",
-      answers: [
-        { text: "More concise and often faster", correct: true },
-        { text: "Always uses less memory", correct: false },
-        { text: "Works with any data type", correct: false },
-        { text: "Easier to debug", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "List comprehensions are more concise and often faster because they're optimized at the C level in Python's interpreter. However, they're not always more memory-efficient (they create a new list). For complex logic, traditional loops may be more readable. Comprehensions work best for simple transformations and filtering."
-    },
-    {
-      question: "What does this code demonstrate about Python's evaluation order? x = 1; y = 2; x, y = y, x + y",
-      answers: [
-        { text: "Right side evaluated before assignment", correct: true },
-        { text: "Simultaneous assignment", correct: false },
-        { text: "Tuple unpacking", correct: false },
-        { text: "Fibonacci sequence", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "Python evaluates the entire right side (y, x + y) first, creating a tuple (2, 3), then unpacks it to the left side. This is why swapping works without temporary variable: x becomes 2, y becomes 3. If evaluated left-to-right, x would change before x+y calculation, giving wrong result."
-    },
-    {
-      question: "Why is this test poorly written? def test_add(): assert add(2, 2) == 4; assert add(-1, 1) == 0; assert add(0, 0) == 0",
-      answers: [
-        { text: "Multiple assertions in one test", correct: true },
-        { text: "Tests are too simple", correct: false },
-        { text: "No setup needed", correct: false },
-        { text: "Uses assert directly", correct: false },
-      ],
-      difficulty: "hard",
-      explanation: "This test violates the 'one assertion per test' principle. If the first assertion fails, the rest won't execute, hiding potential failures. Better to write separate tests for edge cases. Also, good tests should have descriptive names indicating what they're testing (test_add_positive, test_add_negative, etc.)."
-    }
-  ]
+  // python: [
+  //   // Easy (5 questions)
+  //   {
+  //     question: "Which symbol is used to start a comment in Python?",
+  //     answers: [
+  //       { text: "//", correct: false },
+  //       { text: "#", correct: true },
+  //       { text: "/*", correct: false },
+  //       { text: "--", correct: false },
+  //     ],
+  //     difficulty: "easy",
+  //     explanation: "In Python, the hash symbol (#) is used for single-line comments. Unlike languages like JavaScript (//) or SQL (--), Python only uses # for commenting. Multi-line comments are typically created using triple quotes (''' or \"\"\") as docstrings."
+  //   },
+  //   {
+  //     question: "How do you define a function in Python?",
+  //     answers: [
+  //       { text: "function myFunc():", correct: false },
+  //       { text: "def myFunc():", correct: true },
+  //       { text: "func myFunc():", correct: false },
+  //       { text: "define myFunc():", correct: false },
+  //     ],
+  //     difficulty: "easy",
+  //     explanation: "Python uses the 'def' keyword to define functions, followed by the function name and parentheses. This syntax is: def function_name(parameters):. Functions in Python are first-class objects and can be assigned to variables, passed as arguments, and returned from other functions."
+  //   },
+  //   {
+  //     question: "Which loop structure repeats while a condition is true?",
+  //     answers: [
+  //       { text: "for loop", correct: false },
+  //       { text: "while loop", correct: true },
+  //       { text: "repeat loop", correct: false },
+  //       { text: "do-while loop", correct: false },
+  //     ],
+  //     difficulty: "easy",
+  //     explanation: "The while loop continues executing its block of code as long as the condition evaluates to True. Python doesn't have a built-in do-while loop like some other languages. The basic syntax is: while condition: # code block. Be careful to avoid infinite loops by ensuring the condition eventually becomes False."
+  //   },
+  //   {
+  //     question: "What is the output of: print(3 + 4 * 2)",
+  //     answers: [
+  //       { text: "14", correct: false },
+  //       { text: "11", correct: true },
+  //       { text: "10", correct: false },
+  //       { text: "Error", correct: false },
+  //     ],
+  //     difficulty: "easy",
+  //     explanation: "The answer is 11 because Python follows the standard order of operations (PEMDAS/BODMAS). Multiplication (4 * 2 = 8) happens before addition (3 + 8 = 11). If you wanted 14, you would need parentheses: (3 + 4) * 2. This demonstrates operator precedence in Python."
+  //   },
+  //   {
+  //     question: "Which operator checks if two values are equal in Python?",
+  //     answers: [
+  //       { text: "=", correct: false },
+  //       { text: "==", correct: true },
+  //       { text: "===", correct: false },
+  //       { text: "!=", correct: false },
+  //     ],
+  //     difficulty: "easy",
+  //     explanation: "The == operator is used for equality comparison in Python. The single = is for assignment. Python doesn't have === like JavaScript; it uses == for value equality and 'is' for object identity. != is the 'not equal' operator. Remember: == compares values, 'is' compares object identities."
+  //   },
+
+  //   // Medium (10 questions)
+  //   {
+  //     question: "What will be the output of: x = 5; print(x > 3 and x < 10)",
+  //     answers: [
+  //       { text: "True", correct: true },
+  //       { text: "False", correct: false },
+  //       { text: "Error", correct: false },
+  //       { text: "None", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "The expression evaluates to True because both conditions are satisfied: x > 3 (5 > 3 is True) AND x < 10 (5 < 10 is True). In Python, logical operators 'and', 'or', and 'not' are used to combine boolean expressions. This is an example of compound boolean logic."
+  //   },
+  //   {
+  //     question: "What does this function return? def multiply(a, b=2): return a * b",
+  //     answers: [
+  //       { text: "multiply(3) returns 6", correct: true },
+  //       { text: "multiply(3) returns 9", correct: false },
+  //       { text: "multiply(3) causes an error", correct: false },
+  //       { text: "multiply(3) returns 2", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "The function uses a default parameter value (b=2). When called with only one argument (multiply(3)), Python uses the default value for b, so it calculates 3 * 2 = 6. Default parameters must come after non-default parameters in the function definition."
+  //   },
+  //   {
+  //     question: "What is the result of: [x*2 for x in range(3)]",
+  //     answers: [
+  //       { text: "[0, 2, 4]", correct: true },
+  //       { text: "[2, 4, 6]", correct: false },
+  //       { text: "[0, 1, 2]", correct: false },
+  //       { text: "Error", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "This is a list comprehension. range(3) generates [0, 1, 2]. For each x in this range, it calculates x*2, resulting in [0, 2, 4]. List comprehensions provide a concise way to create lists and are often more readable than traditional loops for simple transformations."
+  //   },
+  //   {
+  //     question: "Which algorithm is typically used to find the maximum number in a list?",
+  //     answers: [
+  //       { text: "Binary search", correct: false },
+  //       { text: "Linear search", correct: true },
+  //       { text: "Bubble sort", correct: false },
+  //       { text: "Quick sort", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "To find the maximum in an unsorted list, you need to examine each element at least once, making linear search (O(n) time complexity) the optimal approach. Binary search only works on sorted data. Sorting algorithms would be inefficient (O(n log n)) just to find the maximum."
+  //   },
+  //   {
+  //     question: "What does TDD stand for in software development?",
+  //     answers: [
+  //       { text: "Test Driven Development", correct: true },
+  //       { text: "Test Design Document", correct: false },
+  //       { text: "Technical Design Document", correct: false },
+  //       { text: "Test Data Development", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "TDD stands for Test Driven Development, a software development methodology where tests are written before the actual code. The TDD cycle is: Red (write a failing test), Green (write minimal code to pass the test), Refactor (improve code while keeping tests passing). This ensures better test coverage and design."
+  //   },
+  //   {
+  //     question: "What is printed? for i in range(3): print(i, end=' ')",
+  //     answers: [
+  //       { text: "0 1 2", correct: true },
+  //       { text: "1 2 3", correct: false },
+  //       { text: "0 1 2 3", correct: false },
+  //       { text: "Error", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "range(3) generates numbers 0, 1, 2 (exclusive of 3). The 'end=' ' parameter in print() changes the default newline to a space, so the output appears as '0 1 2 '. Remember: Python uses 0-based indexing and range(stop) generates numbers from 0 to stop-1."
+  //   },
+  //   {
+  //     question: "What does this code do? if num % 2 == 0: print('Even')",
+  //     answers: [
+  //       { text: "Checks if num is divisible by 2", correct: true },
+  //       { text: "Checks if num is prime", correct: false },
+  //       { text: "Checks if num is negative", correct: false },
+  //       { text: "Checks if num is zero", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "The modulo operator (%) returns the remainder of division. If num % 2 equals 0, it means num is divisible by 2 with no remainder, making it an even number. This is a common pattern for checking even/odd numbers in programming. Zero is also even since 0 % 2 == 0."
+  //   },
+  //   {
+  //     question: "Which is the correct way to write a test in TDD before implementing the function?",
+  //     answers: [
+  //       { text: "Write the test first, then the function", correct: true },
+  //       { text: "Write the function first, then the test", correct: false },
+  //       { text: "Write both simultaneously", correct: false },
+  //       { text: "Write documentation first", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "In true TDD, you write the test first (which will fail - the 'Red' stage), then write the minimal code to make it pass ('Green' stage), then refactor. This ensures your tests actually test something and helps design better APIs by thinking about usage before implementation."
+  //   },
+  //   {
+  //     question: "What does this return? def greet(): pass",
+  //     answers: [
+  //       { text: "None", correct: true },
+  //       { text: "Error", correct: false },
+  //       { text: "Empty string", correct: false },
+  //       { text: "0", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "In Python, functions that don't explicitly return a value implicitly return None. The 'pass' statement is a null operation - it does nothing but serves as a placeholder. This is useful for stub functions, empty classes, or places where syntax requires a statement but you don't want any action."
+  //   },
+  //   {
+  //     question: "What is the time complexity of finding an item in an unsorted list?",
+  //     answers: [
+  //       { text: "O(n)", correct: true },
+  //       { text: "O(1)", correct: false },
+  //       { text: "O(log n)", correct: false },
+  //       { text: "O(n²)", correct: false },
+  //     ],
+  //     difficulty: "medium",
+  //     explanation: "In the worst case, you might need to check every element in the list to find the item or determine it's not there. This gives O(n) linear time complexity. If the list were sorted, you could use binary search for O(log n), but for unsorted data, linear search is the best you can do."
+  //   },
+
+  //   // Hard (15 questions)
+  //   {
+  //     question: "What will this code output? def func(x, lst=[]): lst.append(x); return lst; print(func(1)); print(func(2))",
+  //     answers: [
+  //       { text: "[1] then [1, 2]", correct: true },
+  //       { text: "[1] then [2]", correct: false },
+  //       { text: "Error", correct: false },
+  //       { text: "[1] then [1]", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "This demonstrates a common Python pitfall: default arguments are evaluated only once when the function is defined, not each time it's called. The same list object is reused for all calls. To avoid this, use: def func(x, lst=None): lst = lst or []."
+  //   },
+  //   {
+  //     question: "What's wrong with this algorithm for finding primes? for i in range(2, n): if n % i == 0: return False",
+  //     answers: [
+  //       { text: "It checks numbers up to n instead of sqrt(n)", correct: true },
+  //       { text: "It should start from 1", correct: false },
+  //       { text: "It returns False for primes", correct: false },
+  //       { text: "Nothing, it's correct", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "The algorithm is inefficient because if n has a divisor greater than sqrt(n), it must have a corresponding divisor less than sqrt(n). Checking up to sqrt(n) is sufficient and much faster (O(√n) vs O(n)). Also, it doesn't handle n <= 1 correctly (which are not prime)."
+  //   },
+  //   {
+  //     question: "What does TDD's 'Red-Green-Refactor' cycle mean?",
+  //     answers: [
+  //       { text: "Write failing test, make it pass, improve code", correct: true },
+  //       { text: "Stop when test is red", correct: false },
+  //       { text: "Only refactor green tests", correct: false },
+  //       { text: "Write all tests first", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "The Red-Green-Refactor cycle is core to TDD: 1) RED: Write a test that fails (describes desired behavior), 2) GREEN: Write minimal code to make test pass, 3) REFACTOR: Improve code quality while keeping tests green. This ensures continuous validation and prevents over-engineering."
+  //   },
+  //   {
+  //     question: "What's the output? def outer(): x = 1; def inner(): nonlocal x; x = 2; inner(); return x; print(outer())",
+  //     answers: [
+  //       { text: "2", correct: true },
+  //       { text: "1", correct: false },
+  //       { text: "Error", correct: false },
+  //       { text: "None", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "The 'nonlocal' keyword allows inner() to modify the x variable from outer()'s scope. Without 'nonlocal', x = 2 would create a new local variable. This demonstrates Python's variable scoping rules: LEGB (Local, Enclosing, Global, Built-in) lookup order."
+  //   },
+  //   {
+  //     question: "Which algorithm uses divide and conquer strategy?",
+  //     answers: [
+  //       { text: "Binary search", correct: true },
+  //       { text: "Linear search", correct: false },
+  //       { text: "Bubble sort", correct: false },
+  //       { text: "Selection sort", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Binary search is a classic divide-and-conquer algorithm: it repeatedly divides the search interval in half. If the target is less than the middle element, search the left half; if greater, search the right half. This gives O(log n) time complexity vs O(n) for linear search."
+  //   },
+  //   {
+  //     question: "What does this FizzBuzz solution miss? for i in range(1,101): if i%3==0:print('Fizz') elif i%5==0:print('Buzz') else:print(i)",
+  //     answers: [
+  //       { text: "Case for multiples of both 3 and 5", correct: true },
+  //       { text: "Nothing, it's complete", correct: false },
+  //       { text: "Upper bound should be 100 inclusive", correct: false },
+  //       { text: "Should use while loop", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "The classic FizzBuzz requires 'FizzBuzz' for numbers divisible by both 3 and 5. This code prints only 'Fizz' for 15, 30, etc. The correct order should check divisibility by 15 first (or i%3==0 and i%5==0), then by 3, then by 5, then the number."
+  //   },
+  //   {
+  //     question: "What's the problem? while True: response = input('Enter q to quit: '); if response == 'q': continue",
+  //     answers: [
+  //       { text: "Infinite loop, should use break not continue", correct: true },
+  //       { text: "Nothing wrong", correct: false },
+  //       { text: "Should use for loop", correct: false },
+  //       { text: "Missing else clause", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "'continue' skips the rest of the current loop iteration and continues with the next iteration. This creates an infinite loop since 'q' doesn't exit. Should use 'break' to exit the loop entirely. 'break' terminates the loop, 'continue' skips to next iteration."
+  //   },
+  //   {
+  //     question: "What is memoization in algorithm optimization?",
+  //     answers: [
+  //       { text: "Storing results to avoid recalculation", correct: true },
+  //       { text: "Using less memory", correct: false },
+  //       { text: "Writing to disk", correct: false },
+  //       { text: "Parallel processing", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Memoization is an optimization technique where you store results of expensive function calls and return cached results for identical inputs. It's especially useful for recursive algorithms with overlapping subproblems (like Fibonacci). Python's @lru_cache decorator implements memoization automatically."
+  //   },
+  //   {
+  //     question: "What does this function do? def mystery(n): return n and mystery(n-1) + n",
+  //     answers: [
+  //       { text: "Calculates sum of 1 to n", correct: true },
+  //       { text: "Calculates factorial", correct: false },
+  //       { text: "Infinite recursion", correct: false },
+  //       { text: "Calculates Fibonacci", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "This recursive function calculates the sum of numbers from 1 to n. When n reaches 0, 'n and mystery(n-1)' evaluates to 0 (False and ... returns 0 due to short-circuiting), stopping recursion. However, it's poorly written - better to have explicit base case: if n <= 0: return 0."
+  //   },
+  //   {
+  //     question: "In TDD, what should unit tests NOT depend on?",
+  //     answers: [
+  //       { text: "External systems or other tests", correct: true },
+  //       { text: "Function parameters", correct: false },
+  //       { text: "Return values", correct: false },
+  //       { text: "Test assertions", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Unit tests should be isolated and independent. They shouldn't depend on external systems (databases, APIs), other tests' execution order, or shared mutable state. Each test should set up its own data and clean up afterward. This makes tests reliable, fast, and maintainable."
+  //   },
+  //   {
+  //     question: "What's the issue? def process(data=[]): return sum(data)/len(data) if data else 0",
+  //     answers: [
+  //       { text: "Division by zero potential if empty list", correct: true },
+  //       { text: "Should use mean() function", correct: false },
+  //       { text: "Default parameter mutable", correct: false },
+  //       { text: "Nothing wrong", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "The conditional expression handles empty lists (returns 0), but there's still division by zero risk if data contains only zeros (len(data) > 0 but sum(data) = 0). Also, the mutable default parameter (data=[]) is problematic as it's shared between calls. Should use data=None default."
+  //   },
+  //   {
+  //     question: "Which sorting algorithm has O(n log n) average time?",
+  //     answers: [
+  //       { text: "Merge sort", correct: true },
+  //       { text: "Bubble sort", correct: false },
+  //       { text: "Insertion sort", correct: false },
+  //       { text: "Selection sort", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Merge sort has O(n log n) average and worst-case time complexity. It's a stable, divide-and-conquer algorithm. Bubble, insertion, and selection sorts are O(n²) in average case. Quick sort also has O(n log n) average but O(n²) worst-case. Python's built-in sorted() uses Timsort (hybrid of merge and insertion sort)."
+  //   },
+  //   {
+  //     question: "What is test isolation in TDD?",
+  //     answers: [
+  //       { text: "Tests don't affect each other", correct: true },
+  //       { text: "Testing one function only", correct: false },
+  //       { text: "Isolating bugs", correct: false },
+  //       { text: "Running tests separately", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Test isolation means each test runs independently without side effects from other tests. Tests should be able to run in any order and produce same results. This requires proper setup/teardown, avoiding shared state, and ensuring tests clean up after themselves. Isolated tests are more reliable and easier to debug."
+  //   },
+  //   {
+  //     question: "What's wrong? def binary_search(arr, target): low, high = 0, len(arr)-1; while low <= high: mid = (low+high)//2; if arr[mid] == target: return True; elif arr[mid] < target: low = mid; else: high = mid",
+  //     answers: [
+  //       { text: "Should be low = mid + 1 and high = mid - 1", correct: true },
+  //       { text: "Should use for loop", correct: false },
+  //       { text: "Missing return False", correct: false },
+  //       { text: "Nothing wrong", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Binary search must adjust bounds by +1/-1 to avoid infinite loops. If low = mid (not mid+1) when target > arr[mid], and arr[mid] < target, the same mid could be recalculated infinitely. Correct bounds: low = mid + 1, high = mid - 1. Also missing final return False if target not found."
+  //   },
+  //   {
+  //     question: "What does this algorithm do? def algo(s): return s == s[::-1]",
+  //     answers: [
+  //       { text: "Checks if string is palindrome", correct: true },
+  //       { text: "Reverses a string", correct: false },
+  //       { text: "Compares strings", correct: false },
+  //       { text: "Checks anagrams", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "s[::-1] creates a reversed copy of the string (slice with step -1). The algorithm checks if the string equals its reverse, which is the definition of a palindrome. This is a Pythonic one-liner for palindrome checking. Time complexity is O(n) where n is string length."
+  //   },
+  //   {
+  //     question: "What is the main advantage of using list comprehension over a for loop for simple transformations?",
+  //     answers: [
+  //       { text: "More concise and often faster", correct: true },
+  //       { text: "Always uses less memory", correct: false },
+  //       { text: "Works with any data type", correct: false },
+  //       { text: "Easier to debug", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "List comprehensions are more concise and often faster because they're optimized at the C level in Python's interpreter. However, they're not always more memory-efficient (they create a new list). For complex logic, traditional loops may be more readable. Comprehensions work best for simple transformations and filtering."
+  //   },
+  //   {
+  //     question: "What does this code demonstrate about Python's evaluation order? x = 1; y = 2; x, y = y, x + y",
+  //     answers: [
+  //       { text: "Right side evaluated before assignment", correct: true },
+  //       { text: "Simultaneous assignment", correct: false },
+  //       { text: "Tuple unpacking", correct: false },
+  //       { text: "Fibonacci sequence", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "Python evaluates the entire right side (y, x + y) first, creating a tuple (2, 3), then unpacks it to the left side. This is why swapping works without temporary variable: x becomes 2, y becomes 3. If evaluated left-to-right, x would change before x+y calculation, giving wrong result."
+  //   },
+  //   {
+  //     question: "Why is this test poorly written? def test_add(): assert add(2, 2) == 4; assert add(-1, 1) == 0; assert add(0, 0) == 0",
+  //     answers: [
+  //       { text: "Multiple assertions in one test", correct: true },
+  //       { text: "Tests are too simple", correct: false },
+  //       { text: "No setup needed", correct: false },
+  //       { text: "Uses assert directly", correct: false },
+  //     ],
+  //     difficulty: "hard",
+  //     explanation: "This test violates the 'one assertion per test' principle. If the first assertion fails, the rest won't execute, hiding potential failures. Better to write separate tests for edge cases. Also, good tests should have descriptive names indicating what they're testing (test_add_positive, test_add_negative, etc.)."
+  //   }
+  // ]
 };

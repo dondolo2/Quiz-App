@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const previousButton = document.getElementById("previous-btn");
   const backButton = document.getElementById("back-btn");
   const progressElement = document.getElementById("progress");
+  let userAnswers = [];
 
   // Verify all required elements exist
   if (
@@ -119,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     nextButton.classList.add("hidden");
     previousButton.classList.add("hidden");
     explanationContainer.classList.add("hidden");
-    
+
     // Clear previous answer buttons
     while (answerButtonsContainer.firstChild) {
       answerButtonsContainer.removeChild(answerButtonsContainer.firstChild);
@@ -130,6 +131,17 @@ document.addEventListener("DOMContentLoaded", function () {
   function selectAnswer(e) {
     const selectedButton = e.target;
     const isCorrect = selectedButton.dataset.correct === "true";
+
+    // Save answer for review
+    const currentQuestion = shuffledQuestions[currentQuestionIndex];
+
+    userAnswers[currentQuestionIndex] = {
+      question: currentQuestion.question,
+      answers: currentQuestion.answers,
+      selected: selectedButton.textContent,
+      correctAnswer: currentQuestion.answers.find((a) => a.correct).text,
+      explanation: currentQuestion.explanation,
+    };
 
     if (isCorrect) {
       selectedButton.classList.add("correct");
@@ -150,13 +162,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Show explanation if it exists
-    const currentQuestion = shuffledQuestions[currentQuestionIndex];
+    // const currentQuestion = shuffledQuestions[currentQuestionIndex];
 
     if (currentQuestion.explanation) {
-        explanationText.textContent = currentQuestion.explanation;
-        explanationContainer.classList.remove("hidden");
-}
-
+      explanationText.textContent = currentQuestion.explanation;
+      explanationContainer.classList.remove("hidden");
+    }
 
     nextButton.classList.remove("hidden");
     if (currentQuestionIndex > 0) {
@@ -170,6 +181,46 @@ document.addEventListener("DOMContentLoaded", function () {
     questionElement.textContent = `You scored ${score} out of ${shuffledQuestions.length}!`;
     nextButton.textContent = "Play Again";
     nextButton.classList.remove("hidden");
+    reviewButton.classList.remove("hidden");
+  }
+
+  function showReview() {
+    resetState();
+
+    questionElement.textContent = "Review Your Answers";
+
+    let reviewHTML = "";
+
+    userAnswers.forEach((item, index) => {
+      reviewHTML += `
+      <div class="review-block">
+        <h3>Question ${index + 1}</h3>
+        <p><strong>${item.question}</strong></p>
+
+        <p><strong>Your answer:</strong> 
+          <span style="color: ${
+            item.selected === item.correctAnswer ? "green" : "red"
+          };">
+            ${item.selected}
+          </span>
+        </p>
+
+        <p><strong>Correct answer:</strong> 
+          <span style="color: green;">${item.correctAnswer}</span>
+        </p>
+
+        <p><strong>Explanation:</strong><br>${item.explanation}</p>
+        <hr>
+      </div>
+    `;
+    });
+
+    explanationContainer.classList.remove("hidden");
+    explanationText.innerHTML = reviewHTML;
+
+    nextButton.classList.add("hidden");
+    previousButton.classList.add("hidden");
+    reviewButton.classList.add("hidden");
   }
 
   // Handle the next button click
@@ -197,6 +248,10 @@ document.addEventListener("DOMContentLoaded", function () {
       startQuiz(currentCategory);
     }
   });
+
+  const reviewButton = document.getElementById("review-btn");
+
+  reviewButton.addEventListener("click", showReview);
 
   // BACKGROUND IMAGE FOR #APP
   const app = document.getElementById("app");
