@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const quizContainer = document.querySelector(".quiz");
   const categorySelection = document.querySelector(".category-selection");
   const questionElement = document.getElementById("question");
+  const explanationContainer = document.getElementById("explanation-container");
+  const explanationText = document.getElementById("explanation-text");
   const answerButtonsContainer = document.getElementById("answer-buttons");
   const nextButton = document.getElementById("next-btn");
   const previousButton = document.getElementById("previous-btn");
@@ -54,49 +56,6 @@ document.addEventListener("DOMContentLoaded", function () {
     showQuestion();
   }
 
-  // Display the current question and answers
-  // function showQuestion() {
-  //   const app = document.getElementById("app");
-  //   app.appendChild(quizContainer);
-
-  //   resetState();
-  //   const currentQuestion = shuffledQuestions[currentQuestionIndex];
-  //   const questionNumber = currentQuestionIndex + 1;
-
-  //   // 1. Replace the question text
-  //   questionElement.textContent = currentQuestion.question;
-  //   progressElement.textContent = `Question ${questionNumber} of ${shuffledQuestions.length}`;
-
-  //   // 2. Create and replace answer buttons
-  //   currentQuestion.answers.forEach((answer) => {
-  //     const button = document.createElement("button");
-  //     button.textContent = answer.text;
-  //     button.classList.add("btn");
-
-  //     // Mark the correct answer
-  //     if (answer.correct) {
-  //       button.dataset.correct = answer.correct;
-  //     }
-
-  //     button.addEventListener("click", selectAnswer);
-  //     answerButtonsContainer.appendChild(button);
-  //   });
-
-  //   function shuffleArray(arr) {
-  //     return arr.sort(() => Math.random() - 0.5);
-  //   }
-
-  //   categoryButtons.forEach((button) => {
-  //     button.addEventListener("click", () => {
-  //       const selectedCategory = button.dataset.category;
-  //       questions = allQuestions[selectedCategory];
-  //       categorySelection.style.display = "none";
-  //       quizContainer.style.display = "block";
-  //       startQuiz();
-  //     });
-  //   });
-  // }
-
   function showQuestion() {
     const app = document.getElementById("app");
     app.appendChild(quizContainer);
@@ -108,6 +67,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // Replace the question text
     questionElement.textContent = currentQuestion.question;
     progressElement.textContent = `Question ${questionNumber} of ${shuffledQuestions.length}`;
+
+    // Hide explanation for new question
+    explanationContainer.classList.add("hidden");
 
     // Shuffle the answers before creating buttons
     const shuffledAnswers = shuffleArray([...currentQuestion.answers]);
@@ -156,6 +118,8 @@ document.addEventListener("DOMContentLoaded", function () {
   function resetState() {
     nextButton.classList.add("hidden");
     previousButton.classList.add("hidden");
+    explanationContainer.classList.add("hidden");
+    
     // Clear previous answer buttons
     while (answerButtonsContainer.firstChild) {
       answerButtonsContainer.removeChild(answerButtonsContainer.firstChild);
@@ -184,6 +148,15 @@ document.addEventListener("DOMContentLoaded", function () {
     Array.from(answerButtonsContainer.children).forEach((button) => {
       button.disabled = true;
     });
+
+    // Show explanation if it exists
+    const currentQuestion = shuffledQuestions[currentQuestionIndex];
+
+    if (currentQuestion.explanation) {
+        explanationText.textContent = currentQuestion.explanation;
+        explanationContainer.classList.remove("hidden");
+}
+
 
     nextButton.classList.remove("hidden");
     if (currentQuestionIndex > 0) {
