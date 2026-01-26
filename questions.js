@@ -5094,5 +5094,352 @@ const allQuestions = {
       difficulty: "hard",
       explanation: "This test violates the 'one assertion per test' principle. If the first assertion fails, the rest won't execute, hiding potential failures. Better to write separate tests for edge cases. Also, good tests should have descriptive names indicating what they're testing (test_add_positive, test_add_negative, etc.)."
     }
-  ]
+  ],
+
+    linux: [
+  // =========================
+  // EASY (10)
+  // =========================
+  {
+    question: "Which command lists files in the current directory?",
+    answers: [
+      { text: "ls", correct: true },
+      { text: "list", correct: false },
+      { text: "dir()", correct: false },
+      { text: "show", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`ls` is the standard Linux command for listing directory contents. Commands like `list` or `show` sound intuitive but do not exist."
+  },
+  {
+    question: "Which command prints the current working directory?",
+    answers: [
+      { text: "pwd", correct: true },
+      { text: "cwd", correct: false },
+      { text: "whereami", correct: false },
+      { text: "path", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`pwd` means *print working directory*. Linux commands are short and exact — guessing based on English words usually fails."
+  },
+  {
+    question: "Which command creates an empty file?",
+    answers: [
+      { text: "touch file.txt", correct: true },
+      { text: "create file.txt", correct: false },
+      { text: "new file.txt", correct: false },
+      { text: "file file.txt", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`touch` creates an empty file or updates timestamps. The other options are common beginner guesses but invalid."
+  },
+  {
+    question: "Which command changes directories?",
+    answers: [
+      { text: "cd", correct: true },
+      { text: "chdir", correct: false },
+      { text: "go", correct: false },
+      { text: "move", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`cd` stands for *change directory*. There is no `go` or `move` command for navigation."
+  },
+  {
+    question: "Which command deletes a file?",
+    answers: [
+      { text: "rm file.txt", correct: true },
+      { text: "delete file.txt", correct: false },
+      { text: "erase file.txt", correct: false },
+      { text: "remove()", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`rm` permanently deletes files. There is no recycle bin by default — a key Linux concept."
+  },
+  {
+    question: "Which command copies a file?",
+    answers: [
+      { text: "cp a.txt b.txt", correct: true },
+      { text: "copy a.txt b.txt", correct: false },
+      { text: "mv a.txt b.txt", correct: false },
+      { text: "clone a.txt", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`cp` copies files. `mv` moves or renames them — a very common confusion."
+  },
+  {
+    question: "Which command moves or renames a file?",
+    answers: [
+      { text: "mv", correct: true },
+      { text: "cp", correct: false },
+      { text: "rename", correct: false },
+      { text: "shift", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`mv` both moves and renames files. Many learners expect separate commands."
+  },
+  {
+    question: "Which command shows the manual for another command?",
+    answers: [
+      { text: "man ls", correct: true },
+      { text: "help ls", correct: false },
+      { text: "info ls", correct: false },
+      { text: "ls --manual", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`man` opens the manual pages. `info` exists but is separate and less commonly used."
+  },
+  {
+    question: "Which command clears the terminal screen?",
+    answers: [
+      { text: "clear", correct: true },
+      { text: "cls", correct: false },
+      { text: "reset()", correct: false },
+      { text: "wipe", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`clear` works in Unix shells. `cls` is a Windows command."
+  },
+  {
+    question: "Which command shows the contents of a file?",
+    answers: [
+      { text: "cat file.txt", correct: true },
+      { text: "open file.txt", correct: false },
+      { text: "read file.txt", correct: false },
+      { text: "show file.txt", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`cat` prints file contents. Be careful with large files — it dumps everything at once."
+  },
+
+  // =========================
+  // MEDIUM (15)
+  // =========================
+  {
+    question: "Which command shows detailed file information?",
+    answers: [
+      { text: "ls -l", correct: true },
+      { text: "ls -d", correct: false },
+      { text: "ls --info", correct: false },
+      { text: "dir -v", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`ls -l` shows permissions, owner, size, and timestamps. `-d` lists directories themselves, not contents."
+  },
+  {
+    question: "Which command counts lines, words, and characters?",
+    answers: [
+      { text: "wc", correct: true },
+      { text: "count", correct: false },
+      { text: "len", correct: false },
+      { text: "size", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`wc` stands for *word count*. It’s often combined with pipes."
+  },
+  {
+    question: "What does `>` do in bash?",
+    answers: [
+      { text: "Redirects output and overwrites a file", correct: true },
+      { text: "Appends output", correct: false },
+      { text: "Pipes output", correct: false },
+      { text: "Reads input", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`>` overwrites files. `>>` appends — confusing these can destroy data."
+  },
+  {
+    question: "Which command searches text inside files?",
+    answers: [
+      { text: "grep", correct: true },
+      { text: "find", correct: false },
+      { text: "search", correct: false },
+      { text: "locate", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`grep` searches file contents. `find` searches filenames."
+  },
+  {
+    question: "Which command finds files recursively?",
+    answers: [
+      { text: "find . -name file.txt", correct: true },
+      { text: "grep file.txt", correct: false },
+      { text: "locate file.txt", correct: false },
+      { text: "search -r", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`find` walks the directory tree. `locate` uses a database that may be outdated."
+  },
+  {
+    question: "Which command shows running processes?",
+    answers: [
+      { text: "ps aux", correct: true },
+      { text: "proc", correct: false },
+      { text: "jobs", correct: false },
+      { text: "runlist", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`ps aux` shows all processes. `jobs` only shows background jobs in the current shell."
+  },
+  {
+    question: "Which command shows disk usage by directory?",
+    answers: [
+      { text: "du -sh *", correct: true },
+      { text: "df -h", correct: false },
+      { text: "ls -lh", correct: false },
+      { text: "size -d", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`du` shows directory sizes. `df` shows filesystem capacity."
+  },
+  {
+    question: "Which command compresses files using gzip?",
+    answers: [
+      { text: "gzip file.txt", correct: true },
+      { text: "zip file.txt", correct: false },
+      { text: "tar file.txt", correct: false },
+      { text: "compress file.txt", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`gzip` compresses a single file. `tar` bundles files but doesn’t compress unless combined."
+  },
+  {
+    question: "Which command extracts a tar.gz file?",
+    answers: [
+      { text: "tar -xzf file.tar.gz", correct: true },
+      { text: "untar file.tar.gz", correct: false },
+      { text: "extract file.tar.gz", correct: false },
+      { text: "tar -cf file.tar.gz", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`-x` extract, `-z` gzip, `-f` file. Order matters."
+  },
+  {
+    question: "Which command changes file ownership?",
+    answers: [
+      { text: "chown user file.txt", correct: true },
+      { text: "chmod user file.txt", correct: false },
+      { text: "own file.txt", correct: false },
+      { text: "setuser file.txt", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`chown` changes ownership. `chmod` changes permissions — not owners."
+  },
+
+  // =========================
+  // HARD (15)
+  // =========================
+  {
+    question: "What does `chmod 755 script.sh` do?",
+    answers: [
+      { text: "Owner can read/write/execute; others read/execute", correct: true },
+      { text: "Everyone can write", correct: false },
+      { text: "Only owner can execute", correct: false },
+      { text: "Removes permissions", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`755` maps to rwx r-x r-x. Numeric permissions are a core Linux skill."
+  },
+  {
+    question: "Which command shows open network ports?",
+    answers: [
+      { text: "ss -tuln", correct: true },
+      { text: "ps aux", correct: false },
+      { text: "ifconfig", correct: false },
+      { text: "netlist", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`ss` replaces `netstat` on modern systems. It shows listening sockets."
+  },
+  {
+    question: "What does `|` do in bash?",
+    answers: [
+      { text: "Passes output of one command to another", correct: true },
+      { text: "Redirects to a file", correct: false },
+      { text: "Runs in background", correct: false },
+      { text: "Chains commands conditionally", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "Pipes connect commands. This is foundational for Unix philosophy."
+  },
+  {
+    question: "Which command terminates a process by PID?",
+    answers: [
+      { text: "kill PID", correct: true },
+      { text: "stop PID", correct: false },
+      { text: "end PID", correct: false },
+      { text: "close PID", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`kill` sends signals. It does not always mean force — SIGTERM is default."
+  },
+  {
+    question: "Which signal forcefully kills a process?",
+    answers: [
+      { text: "SIGKILL (9)", correct: true },
+      { text: "SIGTERM (15)", correct: false },
+      { text: "SIGSTOP", correct: false },
+      { text: "SIGINT", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "SIGKILL cannot be ignored. Use it only when necessary."
+  },
+  {
+    question: "What does `set -e` do in a bash script?",
+    answers: [
+      { text: "Exits script on any error", correct: true },
+      { text: "Enables debugging", correct: false },
+      { text: "Ignores errors", correct: false },
+      { text: "Prints commands", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`set -e` improves safety but can break scripts unexpectedly."
+  },
+  {
+    question: "Which command schedules a job to run later?",
+    answers: [
+      { text: "cron", correct: true },
+      { text: "atnow", correct: false },
+      { text: "later", correct: false },
+      { text: "schedule", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`cron` is used for recurring jobs. `at` handles one-time jobs."
+  },
+  {
+    question: "Which file stores system-wide environment variables?",
+    answers: [
+      { text: "/etc/environment", correct: true },
+      { text: "~/.bashrc", correct: false },
+      { text: "/etc/passwd", correct: false },
+      { text: "/bin/bash", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`/etc/environment` applies globally. `.bashrc` is user-specific."
+  },
+  {
+    question: "What does `nohup command &` do?",
+    answers: [
+      { text: "Runs command immune to hangups", correct: true },
+      { text: "Runs command once", correct: false },
+      { text: "Runs command as root", correct: false },
+      { text: "Runs command silently", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`nohup` prevents termination when the shell exits."
+  },
+  {
+    question: "Which command monitors real-time system usage?",
+    answers: [
+      { text: "top", correct: true },
+      { text: "ps", correct: false },
+      { text: "free", correct: false },
+      { text: "uptime", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`top` updates live. `ps` is a snapshot."
+  },
+]
+
 };
+
+
