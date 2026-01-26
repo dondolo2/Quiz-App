@@ -5438,8 +5438,314 @@ const allQuestions = {
     difficulty: "hard",
     explanation: "`top` updates live. `ps` is a snapshot."
   },
-]
+],
 
+    
+
+  linux_bash_git: [
+  // EASY (5)
+  {
+    question: "Which command lists files in the current directory?",
+    answers: [
+      { text: "ls", correct: true },
+      { text: "list", correct: false },
+      { text: "dir()", correct: false },
+      { text: "show", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`ls` is the standard Linux command used to display files and directories in the current folder."
+  },
+
+  {
+    question: "Which command shows the current working directory?",
+    answers: [
+      { text: "pwd", correct: true },
+      { text: "cwd", correct: false },
+      { text: "whereami", correct: false },
+      { text: "path", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`pwd` stands for *print working directory* and outputs your current location in the filesystem."
+  },
+
+  {
+    question: "Which command initializes a new Git repository?",
+    answers: [
+      { text: "git init", correct: true },
+      { text: "git start", correct: false },
+      { text: "git new", correct: false },
+      { text: "git create", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`git init` creates a new `.git` directory, turning a folder into a Git repository."
+  },
+
+  {
+    question: "Which command creates an empty file?",
+    answers: [
+      { text: "touch file.txt", correct: true },
+      { text: "create file.txt", correct: false },
+      { text: "new file.txt", correct: false },
+      { text: "file file.txt", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`touch` creates a new empty file or updates the timestamp of an existing one."
+  },
+
+  {
+    question: "Which Git command stages all modified files?",
+    answers: [
+      { text: "git add .", correct: true },
+      { text: "git stage", correct: false },
+      { text: "git commit -a", correct: false },
+      { text: "git push", correct: false },
+    ],
+    difficulty: "easy",
+    explanation: "`git add .` stages all new and modified files so they can be committed."
+  },
+
+  // MEDIUM (10)
+  {
+    question: "What does `chmod 755 script.sh` do?",
+    answers: [
+      { text: "Gives execute permission to owner only", correct: false },
+      { text: "Makes script executable by everyone", correct: true },
+      { text: "Locks the file", correct: false },
+      { text: "Deletes permissions", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`755` gives full permissions to the owner and read/execute permissions to group and others."
+  },
+
+  {
+    question: "Which command finds all `.txt` files recursively?",
+    answers: [
+      { text: "find . -name '*.txt'", correct: true },
+      { text: "search *.txt", correct: false },
+      { text: "grep .txt", correct: false },
+      { text: "locate *.txt", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`find` searches through directories recursively starting from the current directory (`.`)."
+  },
+
+  {
+    question: "What does `>` do in bash?",
+    answers: [
+      { text: "Appends output", correct: false },
+      { text: "Redirects output and overwrites file", correct: true },
+      { text: "Pipes output", correct: false },
+      { text: "Reads input", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`>` sends command output to a file and overwrites it if the file already exists."
+  },
+
+  {
+    question: "Which command shows running processes?",
+    answers: [
+      { text: "ps aux", correct: true },
+      { text: "proc", correct: false },
+      { text: "jobs -a", correct: false },
+      { text: "top -l", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`ps aux` lists all running processes along with CPU, memory, and user information."
+  },
+
+  {
+    question: "What does `git status` show?",
+    answers: [
+      { text: "Commit history", correct: false },
+      { text: "Branch list", correct: false },
+      { text: "Working tree state", correct: true },
+      { text: "Remote changes", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`git status` shows which files are staged, modified, or untracked."
+  },
+
+  {
+    question: "Which command deletes a directory and its contents?",
+    answers: [
+      { text: "rm -r dir", correct: true },
+      { text: "delete dir", correct: false },
+      { text: "rmdir dir", correct: false },
+      { text: "rm dir", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`rm -r` removes directories recursively, including all files inside."
+  },
+
+  {
+    question: "What does `|` do in bash?",
+    answers: [
+      { text: "Redirects output to file", correct: false },
+      { text: "Chains command output to input", correct: true },
+      { text: "Runs command in background", correct: false },
+      { text: "Separates arguments", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "A pipe sends the output of one command directly into another command."
+  },
+
+  {
+    question: "Which Git command creates a new branch?",
+    answers: [
+      { text: "git branch feature", correct: true },
+      { text: "git new feature", correct: false },
+      { text: "git checkout feature", correct: false },
+      { text: "git fork feature", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`git branch` creates a new branch without switching to it."
+  },
+
+  {
+    question: "What does `grep -i` do?",
+    answers: [
+      { text: "Searches recursively", correct: false },
+      { text: "Ignores case sensitivity", correct: true },
+      { text: "Inverts matches", correct: false },
+      { text: "Counts lines", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`-i` makes grep match text regardless of uppercase or lowercase."
+  },
+
+  {
+    question: "Which file controls user environment variables?",
+    answers: [
+      { text: "~/.bashrc", correct: true },
+      { text: "/etc/passwd", correct: false },
+      { text: "/bin/bash", correct: false },
+      { text: "~/.env", correct: false },
+    ],
+    difficulty: "medium",
+    explanation: "`~/.bashrc` runs whenever a new interactive shell starts."
+  },
+
+  // HARD (15)
+  {
+    question: "What does `chmod u+x script.sh` do?",
+    answers: [
+      { text: "Adds execute permission for user", correct: true },
+      { text: "Adds execute for all users", correct: false },
+      { text: "Removes execute permission", correct: false },
+      { text: "Changes ownership", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`u+x` specifically adds execute permission for the file owner only."
+  },
+
+  {
+    question: "Which command replaces all occurrences of 'foo' with 'bar' in file.txt?",
+    answers: [
+      { text: "sed -i 's/foo/bar/g' file.txt", correct: true },
+      { text: "replace foo bar file.txt", correct: false },
+      { text: "grep foo bar", correct: false },
+      { text: "awk foo bar", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`sed` edits text streams, and `-i` applies changes directly to the file."
+  },
+
+  {
+    question: "What does `git rebase` primarily do?",
+    answers: [
+      { text: "Deletes commits", correct: false },
+      { text: "Reapplies commits on another base", correct: true },
+      { text: "Merges branches", correct: false },
+      { text: "Resets history", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "Rebasing rewrites commit history by moving commits onto a new base commit."
+  },
+
+  {
+    question: "Which command shows disk usage of directories?",
+    answers: [
+      { text: "du -sh *", correct: true },
+      { text: "df -h", correct: false },
+      { text: "ls -lh", correct: false },
+      { text: "size *", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`du` shows how much disk space each directory consumes."
+  },
+
+  {
+    question: "What does `git reset --hard HEAD~1` do?",
+    answers: [
+      { text: "Deletes last commit and changes", correct: true },
+      { text: "Undo staging only", correct: false },
+      { text: "Reverts commit safely", correct: false },
+      { text: "Moves HEAD forward", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "This permanently removes the last commit and all associated file changes."
+  },
+
+  {
+    question: "Which bash feature prevents glob expansion?",
+    answers: [
+      { text: "Single quotes", correct: true },
+      { text: "Double quotes", correct: false },
+      { text: "Backticks", correct: false },
+      { text: "Parentheses", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "Single quotes prevent variable expansion and wildcard interpretation."
+  },
+
+  {
+    question: "What does `set -e` do in a bash script?",
+    answers: [
+      { text: "Exits script on error", correct: true },
+      { text: "Enables debugging", correct: false },
+      { text: "Allows errors", correct: false },
+      { text: "Runs silently", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`set -e` stops script execution immediately if a command fails."
+  },
+
+  {
+    question: "Which command shows commit history as a graph?",
+    answers: [
+      { text: "git log --oneline --graph", correct: true },
+      { text: "git history", correct: false },
+      { text: "git tree", correct: false },
+      { text: "git show graph", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "This command visualizes branching and merges in commit history."
+  },
+
+  {
+    question: "Which bash syntax runs a command in the background?",
+    answers: [
+      { text: "command &", correct: true },
+      { text: "command bg", correct: false },
+      { text: "background(command)", correct: false },
+      { text: "command &&", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "`&` allows a command to run without blocking the terminal."
+  },
+
+  {
+    question: "Which command safely deletes a remote Git branch?",
+    answers: [
+      { text: "git push origin --delete branch", correct: true },
+      { text: "git delete branch", correct: false },
+      { text: "git rm branch", correct: false },
+      { text: "git branch -d origin/branch", correct: false },
+    ],
+    difficulty: "hard",
+    explanation: "Remote branches must be deleted using `git push` with the `--delete` flag."
+  },
+]
 };
 
 
